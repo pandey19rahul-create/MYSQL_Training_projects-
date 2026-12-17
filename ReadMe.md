@@ -72,3 +72,60 @@ The `PR1DataDigger.sql` script executes the following tasks across each table:
    * Open `PR1DataDigger.sql` in your SQL client.
    * Run the entire script to create the `ECommerceStore` database, build the tables, populate the sample data, and execute the analytical queries.
 3. **Note on Execution:** Before running the `OrderDetails` section, ensure the table name spelling (`OrderDetails` vs. `OrderDeatils`) and the `ProductID` / `SubTotal` column definitions in your `CREATE TABLE` statement match your `INSERT` queries so the script executes cleanly without schema mismatches.
+
+
+
+
+
+
+
+
+
+
+
+
+
+# <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Sparkles.png" width="35" /> DATA TRANSFORMER — PROJECT 2
+
+> **Euphoric SQL Data Manipulation & Relational Transformation Engine**  
+> *An aesthetic, high-performance database solution for customer analytics, employee auditing, and multi-relational ETL workflows.*
+
+---
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Database-MySQL%208.0-blueviolet?style=for-the-badge&logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/SQL-Advanced%20Queries-FF69B4?style=for-the-badge&logo=databricks&logoColor=white" />
+  <img src="https://img.shields.io/badge/Transformations-Window%20Functions-00F5FF?style=for-the-badge&logo=dataiku&logoColor=white" />
+  <img src="https://img.shields.io/badge/Status-Complete-00FF66?style=for-the-badge" />
+</p>
+
+---
+
+## 🔮 01. Database & Schema Architecture
+
+Project me teen interconnected tables design kiye gaye hain jo relational workflows aur analytics ko represent karte hain:
+
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ ORDERS : "places"
+    EMPLOYEES {
+        int EmployeeID PK
+        varchar FirstName
+        varchar LastName
+        varchar Department
+        date HireDate
+        int Salary
+    }
+    CUSTOMER {
+        int CustomerID PK
+        varchar FirstName
+        varchar LastName
+        varchar Email
+        date RegistrationDate
+    }
+    ORDERS {
+        int OrderID PK
+        int CustomerID FK
+        date OrderDate
+        int TotalAmount
+    }
